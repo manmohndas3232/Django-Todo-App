@@ -20,19 +20,17 @@ A task management web application built using Python and Django.
 
 ## Project Screenshots
 
-### Dashboard
-![Dashboard](screenshots/DashboardPage.jpg)
+### 1. Dashboard
+![Dashboard](todoproject/screenshots/DashboardPage.jpg)
 
-### Login Page
-![Login](screenshots/LoginPage.jpg)
+### 2. Login Page
+![Login](todoproject/screenshots/LoginPage.jpg)
 
-### Registration Page
-![Registration](screenshots/RegistrationPage.jpg)
+### 3. Registration Page
+![Registration](todoproject/screenshots/RegistrationPage.jpg)
 
-### Add Task
-![Add Task](screenshots/ManageTask.jpg)
-
-## Installation
+### 4. Manage Tasks
+![Manage Tasks](todoproject/screenshots/ManageTaskPage.jpg)
 
 1. Clone the repository.
 2. Install Django:
