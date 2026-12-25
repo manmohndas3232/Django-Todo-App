@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TODO APP</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: #212529;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #ffffff !important;
+            margin-right: 15px;
+        }
+
+        .nav-link:hover {
+            color: #ffc107 !important;
+        }
+
+        .main-content {
+            padding-top: 25px;
+            padding-bottom: 40px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn {
+            border-radius: 6px;
+        }
+
+        .table {
+            background-color: white;
+            vertical-align: middle;
+        }
+    </style>
+
+</head>
+
+<body>
+
+     
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark mb-4">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="{% url 'todo:task_list' %}">
+            <span>✓</span> TODO APP
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            {% if user.is_authenticated %}
+
+                <ul class="navbar-nav me-auto ms-lg-4">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'todo:dashboard' %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'todo:task_list' %}">
+                            All Tasks
+                        </a>
+                    </li>
+
+                </ul>
+
+                <a class="btn btn-warning me-2"
+                   href="{% url 'todo:task_create' %}">
+                    + Add Task
+                </a>
+
+                <a class="btn btn-outline-light me-2" href="{% url 'todo:change_password' %}">
+                    Change Password
+                </a>
+
+                <a class="btn btn-danger"
+                   href="{% url 'todo:logout' %}">
+                    Logout
+                </a>
+
+                <span class="text-white ms-3">
+                    Welcome, {{ user.username }}!
+                </span>
+
+            {% else %}
+
+                <div class="ms-auto">
+                    <a class="btn btn-primary me-2"
+                       href="{% url 'todo:login' %}">
+                        Login
+                    </a>
+
+                    <a class="btn btn-success"
+                       href="{% url 'todo:register' %}">
+                        Register
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+    <!-- Main Content -->
+    <div class="container main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

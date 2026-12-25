@@ -1,0 +1,139 @@
+
+{% extends "todo/base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">All Tasks</h2>
+
+    <!-- Search and Filter Section -->
+    <form method="GET" action="{% url 'todo:task_list' %}" class="mb-4">
+
+        <div class="row g-3">
+
+            <!-- Search by Title -->
+            <div class="col-md-4">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search tasks by title..."
+                    value="{{ search_query }}"
+                >
+            </div>
+
+            <!-- Filter by Priority -->
+            <div class="col-md-2">
+                <select name="priority" class="form-select">
+                    <option value="">All Priorities</option>
+
+                    <option value="High" {% if selected_priority == 'High' %}selected{% endif %}>High</option>
+                    <option value="Medium" {% if selected_priority == 'Medium' %}selected{% endif %}>Medium</option>
+                    <option value="Low" {% if selected_priority == 'Low' %}selected{% endif %}>Low</option>
+                </select>
+            </div>
+
+            <!-- Filter by Status -->
+            <div class="col-md-2">
+                <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="completed" {% if selected_status == 'completed' %}selected{% endif %}>Completed</option>
+                    <option value="pending" {% if selected_status == 'pending' %}selected{% endif %}>Pending</option>
+                </select>
+            </div>
+
+            <!-- Filter Overdue Tasks -->
+            <div class="col-md-2">
+                <select name="overdue" class="form-select">
+                    <option value="">All Tasks</option>
+                    <option value="yes" {% if selected_overdue == 'yes' %}selected{% endif %}>Overdue Only</option>
+                </select>
+            </div>
+
+            <!-- Buttons -->
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary">Search</button>
+                <a href="{% url 'todo:task_list' %}" class="btn btn-secondary">Reset</a>
+            </div>
+
+        </div>
+    </form>
+
+    <!-- Add New Task Button -->
+    <div class="mb-3">
+        <a href="{% url 'todo:task_create' %}" class="btn btn-primary">
+            Add New Task
+        </a>
+    </div>
+
+    <table class="table table-striped table-hover">
+
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Date Created</th>
+                <th>Actions</th>
+                <th>Due Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for task in task %}
+            <tr>
+                <td>{{ task.title }}</td>
+                <td>{{ task.description|linebreaksbr }}</td>
+
+                <td>
+                    {% if task.priority == 'High' %}
+                        <span class="badge bg-danger">High</span>
+                    {% elif task.priority == 'Medium' %}
+                        <span class="badge bg-warning text-dark">Medium</span>
+                    {% else %}
+                        <span class="badge bg-success">Low</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <form method="POST" action="{% url 'todo:task_toggle_complete' task.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm {% if task.completed %}btn-success{% else %}btn-secondary{% endif %}">
+                            {% if task.completed %}Done{% else %}Pending{% endif %}
+                        </button>
+                    </form>
+                </td>
+
+                <td>{{ task.created_at|date:"M d, Y" }}</td>
+
+                <td>
+                    <a href="{% url 'todo:task_update' task.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{% url 'todo:task_delete' task.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+
+                <td>
+                    {% if task.due_date %}
+                        {{ task.due_date|date:"M d, Y" }}
+                        {% if task.is_overdue %}
+                            <span class="badge bg-danger">Overdue</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="text-muted">No deadline</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">No tasks available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
